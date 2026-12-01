@@ -33,13 +33,6 @@
       "options": {
         "command": "tsc --project libs/astro/tsconfig.lib.json --noEmit"
       }
-    },
-    "build-theme-json": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "node libs/astro/buildThemeJson.ts",
-        "cwd": ""
-      }
     }
   },
   "publish": false
