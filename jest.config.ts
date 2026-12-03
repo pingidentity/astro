@@ -44,6 +44,6 @@ module.exports = {
     '\\.jsx?$': ['babel-jest', { rootMode: 'upward' }],
     '^.+\\.(ts|tsx)$': 'ts-jest',
   },
-  transformIgnorePatterns: ['/node_modules/(?!(chroma-js)/)'],
+  transformIgnorePatterns: ['node_modules/(?!.*(chroma-js|uuid))'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
 };
