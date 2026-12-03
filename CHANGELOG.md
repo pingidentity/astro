@@ -1,3 +1,13 @@
+## 2.246.2-alpha.0 (2026-12-03)
+
+### 🩹 Fixes
+
+- **astro:** [UXE-9153] update uuid to 14.x to remediate CVE-2026-41907
+
+### ❤️  Thank You
+
+- Eshant Monga
+
 ## 2.246.1 (2026-11-19)
 
 This was a version bump only for astro to align it with other projects, there were no code changes.
