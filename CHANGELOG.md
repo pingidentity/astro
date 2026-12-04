@@ -1,3 +1,13 @@
+## 2.246.3-alpha.0 (2026-12-04)
+
+### 🩹 Fixes
+
+- **astro:** [UXE-9262] increase PageHeader Learn More link font size in Onyx
+
+### ❤️  Thank You
+
+- Eshant Monga
+
 ## 2.246.2-alpha.0 (2026-12-03)
 
 ### 🩹 Fixes
