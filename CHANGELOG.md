@@ -1,3 +1,13 @@
+## 2.246.4-alpha.0 (2026-12-04)
+
+### 🩹 Fixes
+
+- **astro:** [UXE-9263] set LabelValuePair value font size to md (15px) in Onyx theme
+
+### ❤️  Thank You
+
+- Eshant Monga
+
 ## 2.246.3-alpha.0 (2026-12-04)
 
 ### 🩹 Fixes
