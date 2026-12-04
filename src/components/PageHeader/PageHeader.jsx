@@ -12,10 +12,6 @@ const PageHeader = forwardRef(({
   title,
   ...other
 }, ref) => {
-  const linkStyles = {
-    ' > a': { fontSize: 'sm' },
-  };
-
   const { pageHeaderTitleMargin, pageHeaderAddIconMargin, pageHeaderAddIconSize } = useGetTheme();
 
   const renderButton = buttonProps && (
@@ -38,7 +34,7 @@ const PageHeader = forwardRef(({
         {renderButton}
         {slots?.rightOfTitle}
       </Box>
-      <Text variant="pageHeaderBody" sx={linkStyles}>{children}</Text>
+      <Text variant="pageHeaderBody">{children}</Text>
     </Box>
   );
 });

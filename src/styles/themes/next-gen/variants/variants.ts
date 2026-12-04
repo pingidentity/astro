@@ -44,6 +44,7 @@ const onyxLabelValuePairs = {
   value: {
     ...labelValuePairs.value,
     color: 'text.primary',
+    fontSize: 'md',
   },
 };
 

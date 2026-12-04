@@ -133,6 +133,9 @@ export const text = {
     lineHeight: 'body',
     color: 'text.primary',
     fontSize: 'md',
+    ' > a': {
+      fontSize: 'md',
+    },
   },
   sideNavHeader: {
     py: 'sm',

@@ -299,6 +299,9 @@ export const text = {
     fontSize: 'sm',
     color: 'text.secondary',
     fontFamily: 'standard',
+    ' > a': {
+      fontSize: 'sm',
+    },
   },
   panelHeaderSubtext: { ...listViewItemSubtext, ...textEllipsis },
   panelHeaderText: { ...listViewItemText, ...textEllipsis },
