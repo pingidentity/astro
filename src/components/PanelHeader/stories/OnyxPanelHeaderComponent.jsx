@@ -1,6 +1,11 @@
 import React from 'react';
 import AccountIcon from '@pingux/mdi-react/AccountIcon';
 import ChevronRightIcon from '@pingux/mdi-react/ChevronRightIcon';
+import DomainIcon from '@pingux/mdi-react/DomainIcon';
+import FolderIcon from '@pingux/mdi-react/FolderIcon';
+import TagOutlineIcon from '@pingux/mdi-react/TagOutlineIcon';
+import TextBoxOutlineIcon from '@pingux/mdi-react/TextBoxOutlineIcon';
+import TextLongIcon from '@pingux/mdi-react/TextLongIcon';
 
 import {
   Box,
@@ -40,6 +45,7 @@ const PanelHeaderComponent = () => {
     <Box gap="md">
       {/* Default Panel Header */}
       <PanelHeader
+        isIconRound
         data={{
           icon: AccountIcon,
           text: 'Fons Vernall',
@@ -49,28 +55,28 @@ const PanelHeaderComponent = () => {
 
       {/* Panel Header with Subtext */}
       <PanelHeader
+        colorId="cyan"
         data={{
-          icon: AccountIcon,
-          subtext: 'rad_developer@pingidentity.com',
-          text: 'Fons Vernall',
-          avatarDefaultText: 'FV',
+          icon: TextBoxOutlineIcon,
+          subtext: 'Lorem ipsum dolor sit amet',
+          text: 'Lorem Ipsum',
         }}
       />
 
       {/* Panel Header with controls */}
       <PanelHeader
+        colorId="purple"
         data={{
-          icon: AccountIcon,
-          text: 'Fons Vernall',
-          subtext: 'rad_developer@pingidentity.com',
-          avatarDefaultText: 'FV',
+          icon: FolderIcon,
+          subtext: 'Lorem ipsum dolor sit amet',
+          text: 'Lorem Ipsum',
         }}
       >
         <PanelHeaderSwitchField />
         <PanelHeaderMenu>
-          <Item key="enable">Enable user</Item>
-          <Item key="disable">Disable user</Item>
-          <Item key="delete">Delete user</Item>
+          <Item key="open">Open</Item>
+          <Item key="rename">Rename</Item>
+          <Item key="archive">Archive</Item>
         </PanelHeaderMenu>
         <PanelHeaderCloseButton />
       </PanelHeader>
@@ -82,15 +88,15 @@ const PanelHeaderComponent = () => {
             src: pingImg,
             alt: 'Ping Identity Logo',
             'aria-label': 'Ping Identity Logo',
-            avatarDefaultText: 'FV',
           },
-          text: 'Fons Vernall',
+          text: 'Lorem Ipsum',
         }}
       />
 
       {/* Panel Header with long Breadcrumb text */}
       <PanelHeader
-        data={{ icon: AccountIcon }}
+        colorId="teal"
+        data={{ icon: DomainIcon }}
         slots={{ rightOfData: breadcrumbs }}
       >
         <PanelHeaderCloseButton />
@@ -99,28 +105,28 @@ const PanelHeaderComponent = () => {
       {/* Panel Header with Copyable Subtext */}
       <PanelHeader
         isCopyable
+        colorId="orange"
         data={{
-          icon: AccountIcon,
-          subtext: 'rad_developer@pingidentity.com',
-          text: 'Fons Vernall',
-          avatarDefaultText: 'FV',
+          icon: TagOutlineIcon,
+          subtext: 'A1B2-C3D4-E5F6',
+          text: 'Lorem Ipsum',
         }}
       />
 
       {/* Panel Header with long text and subtext */}
       <PanelHeader
+        colorId="red"
         data={{
-          avatarDefaultText: 'FV',
-          icon: AccountIcon,
+          icon: TextLongIcon,
           text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum',
           subtext: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum',
         }}
       >
         <PanelHeaderSwitchField />
         <PanelHeaderMenu>
-          <Item key="enable">Enable user</Item>
-          <Item key="disable">Disable user</Item>
-          <Item key="delete">Delete user</Item>
+          <Item key="open">Open</Item>
+          <Item key="rename">Rename</Item>
+          <Item key="archive">Archive</Item>
         </PanelHeaderMenu>
         <PanelHeaderCloseButton />
       </PanelHeader>
