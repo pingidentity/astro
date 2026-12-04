@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { DismissButton, Overlay, useOverlay, usePopover } from '@react-aria/overlays';
+import type { OverlayTriggerState } from '@react-stately/overlays';
 
 import { useStatusClasses } from '../../hooks';
 import { PopoverProps } from '../../types';
@@ -32,7 +33,12 @@ const Popover = (props: PopoverProps) => {
       offset: offset ?? 0,
       popoverRef,
     },
-    state,
+    // PopoverProps.state is a structural Pick (see popoverContainer.ts) so any
+    // overlay state satisfies it regardless of the consumer's
+    // @react-stately/overlays copy. usePopover's declared parameter wants the
+    // full interface, but its implementation (verified in
+    // @react-aria/overlays 3.30.0) only reads isOpen and close.
+    state as OverlayTriggerState,
   );
 
   const { isOpen } = state;

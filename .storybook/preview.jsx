@@ -38,7 +38,12 @@ const preview = {
         style = { padding: '50px', minHeight: '100vh' };
       }
 
-      const showComingSoonMessage = shouldReturnComingSoon(context, selectedTheme);
+      // Docs-only sections compiled from other libs (Onyx Tokens pages)
+      // aren't theme-converted components; skip the coming-soon check for
+      // them without touching the converted-component lists in lib source.
+      const showComingSoonMessage = context.title.startsWith('Onyx Tokens/')
+        ? false
+        : shouldReturnComingSoon(context, selectedTheme);
 
       return (
         <AstroProvider theme={storyTheme} bg="backgroundBase">
@@ -64,7 +69,7 @@ const preview = {
     msw: { handlers },
     options: {
       storySort: {
-        order: ['Docs', ['Welcome', 'Props', 'Theme', ['Astro Theme', 'Custom Themes', 'Styling Guideline', 'Astro Nano Theme'], 'Utils', 'Hooks', 'Design', 'Design Patterns'], 'Components', 'Form', ['ArrayField', 'CheckboxField', 'ColorField', 'ComboBoxField', 'DatePicker', 'FileInputField', 'ImageUploadField', 'LinkSelectField', 'MultivaluesField', 'NumberField', 'PasswordField', 'PhoneNumberField', 'RadioGroupField', 'SearchField', 'SelectField', 'SwitchField', 'TextAreaField', 'TextField', 'TimeZonePicker', 'Base Components'], 'Experimental', ['Overview', '*']],
+        order: ['Docs', ['Welcome', 'Props', 'Theme', ['Astro Theme', 'Custom Themes', 'Styling Guideline', 'Astro Nano Theme'], 'Utils', 'Hooks', 'Design', 'Design Patterns'], 'Onyx Tokens', ['Overview', 'Search', 'Colors', 'Typography', 'Scales'], 'Components', 'Form', ['ArrayField', 'CheckboxField', 'ColorField', 'ComboBoxField', 'DatePicker', 'FileInputField', 'ImageUploadField', 'LinkSelectField', 'MultivaluesField', 'NumberField', 'PasswordField', 'PhoneNumberField', 'RadioGroupField', 'SearchField', 'SelectField', 'SwitchField', 'TextAreaField', 'TextField', 'TimeZonePicker', 'Base Components'], 'Experimental', ['Overview', '*']],
       },
     },
   },
