@@ -1,3 +1,13 @@
+## 2.247.0-alpha.0 (2026-12-04)
+
+### 🚀 Features
+
+- **storybook-docs:** add Onyx Tokens docs section consumed by the Astro storybook
+
+### ❤️  Thank You
+
+- Elijah Cooper
+
 ## 2.246.4-alpha.0 (2026-12-04)
 
 ### 🩹 Fixes
