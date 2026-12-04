@@ -1,3 +1,7 @@
+## 2.247.0 (2026-12-04)
+
+This was a version bump only for astro to align it with other projects, there were no code changes.
+
 ## 2.247.0-alpha.0 (2026-12-04)
 
 ### 🚀 Features
