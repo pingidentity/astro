@@ -18,6 +18,35 @@ import Loader from '../Loader';
 
 const displayName = 'Button';
 
+/**
+ * Button triggers an action, such as submitting a form or confirming a dialog.
+ *
+ * ## When to use
+ *
+ * - `default` variant for standard, low-emphasis actions.
+ * - `primary` variant for the one main action on a screen or in a dialog.
+ * - `critical` variant for destructive actions such as deleting data.
+ * - `isLoading` to show an inline loader in place of the label during a
+ *   pending action; the button keeps its size and remains in the tab order.
+ *
+ * ## When NOT to use
+ *
+ * - For navigation between pages — prefer a link (`Link`). A button that
+ *   looks like a link (`variant="link"`) still behaves as a button.
+ * - Do not use the native `disabled` prop; it is deprecated here. Disable
+ *   with `isDisabled` instead.
+ * - There is no error state — buttons trigger actions and do not convey
+ *   input errors. Present errors on form controls such as TextField.
+ *   (`variant="critical"` styles a destructive action, not an error.)
+ *
+ * ## Accessibility
+ *
+ * Keyboard: receives focus and activates with Enter and Space. When
+ * `isLoading`, the visible label is visually hidden and not announced to
+ * assistive technology — provide an `aria-label` describing the loading
+ * state if that matters. When `isDisabled`, the button is announced as
+ * unavailable.
+ */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const {
     children,
