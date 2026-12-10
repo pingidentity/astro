@@ -2,7 +2,6 @@ import React from 'react';
 import PlusIcon from '@pingux/mdi-react/PlusIcon';
 import { Meta, StoryFn } from '@storybook/react-vite';
 
-import DocsLayout from '../../../.storybook/storybookDocsLayout';
 import { useGetTheme } from '../../hooks';
 import {
   Box,
@@ -13,7 +12,6 @@ import {
 import { ButtonProps } from '../../types';
 import { FIGMA_LINKS } from '../../utils/designUtils/figmaLinks';
 
-import ButtonReadme from './Button.mdx';
 import { buttonArgTypes } from './buttonAttributes';
 
 export default {
@@ -26,18 +24,11 @@ export default {
     variant: 'default',
     children: 'Button Text',
   },
-  parameters: {
-    docs: {
-      page: () => (
-        <>
-          <ButtonReadme />
-          <DocsLayout />
-        </>
-      ),
-    },
-  },
 } satisfies Meta<typeof Button>;
 
+/**
+ * The default button variant, used for standard, low-emphasis actions.
+ */
 export const Default: StoryFn<ButtonProps> = (args: ButtonProps) => (
   <Button {...args} />
 );
@@ -49,6 +40,9 @@ Default.parameters = {
   },
 };
 
+/**
+ * The primary button variant, used for the main call to action on a page or in a dialog.
+ */
 export const Primary = args => (
   <Button {...args} variant="primary">
     Button Text
@@ -62,6 +56,9 @@ Primary.parameters = {
   },
 };
 
+/**
+ * The critical button variant for destructive actions such as deleting data.
+ */
 export const Critical = args => (
   <Button {...args} variant="critical">
     Button Text
@@ -75,12 +72,18 @@ Critical.parameters = {
   },
 };
 
+/**
+ * A critical-styled link button, used for destructive actions rendered as links.
+ */
 export const CriticalLink = args => (
   <Button {...args} variant="criticalLink">
     Button Text
   </Button>
 );
 
+/**
+ * Inline and inline-primary variants for low-emphasis actions that sit within other content.
+ */
 export const InlineButton = args => (
   <Box>
     <Button {...args} mb="sm" mr="auto" variant="inline">
@@ -99,6 +102,9 @@ InlineButton.parameters = {
   },
 };
 
+/**
+ * Button variants that combine text with a leading icon, across default, primary, and inline.
+ */
 export const TextIconButton = args => (
   <Box width={20}>
     <Button {...args} mb="sm" variant="withIcon">
@@ -151,6 +157,9 @@ TextIconButton.parameters = {
   },
 };
 
+/**
+ * A disabled button using the `isDisabled` prop, which blocks interaction while keeping the label.
+ */
 export const Disabled = args => (
   <Button {...args} isDisabled>
     Button Text
@@ -164,6 +173,9 @@ Disabled.parameters = {
   },
 };
 
+/**
+ * Color block variants that pair a title and subtitle with a theme icon, toggled via controls.
+ */
 export const ColorBlockButton = args => {
   // Change `isConfigured` property in storybook controls
   const { isConfigured, ...props } = args;
@@ -208,20 +220,58 @@ ColorBlockButton.parameters = {
   },
 };
 
+/**
+ * The filter variant, styled as a removable filter chip.
+ */
 export const Filter = () => (
   <Button variant="filter">
     Filter Text
   </Button>
 );
 
+/**
+ * A loading button via `isLoading`, which shows an inline loader in place of the label.
+ */
 export const WithLoading = args => (
   <Button {...args} isLoading>
     Save
   </Button>
 );
 
+/**
+ * The link variant, styled as a text link while remaining a real button element.
+ */
 export const LinkButton = () => (
   <Button variant="link">
     Link Button
   </Button>
+);
+
+/**
+ * A boundary case: a button with a very long label. Button does not
+ * truncate, ellipsize, or wrap its label — the base style sets
+ * `white-space: nowrap` and `flex-shrink: 0`, so the button simply grows
+ * to fit its content. Constrain or shorten long labels at the call site.
+ */
+export const LongTextOverflow = args => (
+  <Button {...args}>
+    This is an extremely long button label that keeps growing far past the
+    width of a typical action button
+  </Button>
+);
+
+/**
+ * The same long label inside a narrow 20px container. Because the label
+ * never wraps and the button never shrinks (`white-space: nowrap`,
+ * `flex-shrink: 0`), the button overflows the container rather than
+ * clipping, wrapping, or truncating the text. This is expected Button
+ * behavior; size containers to fit their buttons.
+ */
+export const ConstrainedWidth = args => (
+  <Box width={20}>
+    <Button {...args}>
+      This is an extremely long button label that keeps growing far past the
+      width of a typical action button
+    </Button>
+  </Box>
 );
