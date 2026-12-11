@@ -15,6 +15,7 @@ import { themes } from '../src/utils/devUtils/constants/themes';
 import { shouldReturnComingSoon } from '../src/utils/devUtils/shouldReturnComingSoon';
 
 import yourTheme from './AstroTheme';
+import DocsLayout from './storybookDocsLayout';
 
 // Initialize MSW
 initialize();
@@ -65,7 +66,7 @@ const preview = {
   parameters: {
     a11y: { context: '#storybook-root', manual: true },
     actions: { argTypesRegex: '^on[A-Z].*' },
-    docs: { theme: yourTheme, codePanel: true },
+    docs: { theme: yourTheme, codePanel: true, page: DocsLayout },
     msw: { handlers },
     options: {
       storySort: {

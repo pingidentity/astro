@@ -1,3 +1,14 @@
+## 2.247.1-alpha.0 (2026-12-10)
+
+### 🩹 Fixes
+
+- [UXE-9240,UXE-9241,UXE-9242] Initial commit for storybook improvement
+- **onyx-tokens:** move style-dictionary to devDependencies (UXE-9195)
+
+### ❤️  Thank You
+
+- Eshant Monga
+
 ## 2.247.0 (2026-12-04)
 
 This was a version bump only for astro to align it with other projects, there were no code changes.
