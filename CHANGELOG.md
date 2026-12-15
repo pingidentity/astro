@@ -1,3 +1,7 @@
+## 2.247.2 (2026-12-15)
+
+This was a version bump only for astro to align it with other projects, there were no code changes.
+
 ## 2.247.2-alpha.0 (2026-12-14)
 
 ### 🩹 Fixes
